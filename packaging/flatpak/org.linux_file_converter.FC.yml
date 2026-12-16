@@ -1,8 +1,8 @@
 {
   "app-id": "org.linux_file_converter.FC",
-  "runtime": "org.gnome.Platform",
-  "runtime-version": "47",
-  "sdk": "org.gnome.Sdk",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "24.08",
+  "sdk": "org.freedesktop.Sdk",
   "command": "fc-gui",
   "finish-args": [
     "--share=network",
@@ -14,12 +14,17 @@
     "--talk-name=org.freedesktop.portal.Desktop",
     "--talk-name=org.freedesktop.portal.Files"
   ],
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
   "modules": [
     {
       "name": "linux-file-converter",
       "buildsystem": "simple",
       "build-commands": [
-        "cargo build --release --features gui",
+        "ls -la",
+        "ls -la vendor/ | head -5",
+        "export PATH=\"$PATH:/usr/lib/sdk/rust-stable/bin\" && mkdir -p .cargo && echo '[source.crates-io]' > .cargo/config.toml && echo 'replace-with = \"vendored-sources\"' >> .cargo/config.toml && echo '' >> .cargo/config.toml && echo '[source.vendored-sources]' >> .cargo/config.toml && echo 'directory = \"vendor\"' >> .cargo/config.toml && cargo build --release --features gui",
         "install -Dm755 target/release/fc /app/bin/fc",
         "install -Dm755 target/release/fc-gui /app/bin/fc-gui",
         "install -Dm644 packaging/flatpak/org.linux_file_converter.FC.desktop /app/share/applications/org.linux_file_converter.FC.desktop",
