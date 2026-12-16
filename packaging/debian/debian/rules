@@ -1,0 +1,63 @@
+#!/usr/bin/make -f
+
+export CARGO_HOME = $(CURDIR)/cargo-home
+
+%:
+	dh $@ --buildsystem=cargo --with=desktop
+
+override_dh_auto_build:
+	cargo build --release --features gui
+
+override_dh_auto_install:
+	dh_auto_install
+	# Install desktop file
+	mkdir -p debian/linux-file-converter/usr/share/applications
+	cat > debian/linux-file-converter/usr/share/applications/org.linux_file_converter.FC.desktop << 'EOF'
+[Desktop Entry]
+Name=Linux File Converter
+Comment=Convert images, markdown, and text encodings
+Exec=fc-gui
+Icon=linux-file-converter
+Terminal=false
+Type=Application
+Categories=Utility;Graphics;Office;
+StartupNotify=true
+Keywords=convert;image;markdown;encoding;
+EOF
+	# Install metainfo
+	mkdir -p debian/linux-file-converter/usr/share/metainfo
+	cat > debian/linux-file-converter/usr/share/metainfo/org.linux_file_converter.FC.metainfo.xml << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.linux_file_converter.FC</id>
+  <name>Linux File Converter</name>
+  <summary>Convert images, markdown, and text encodings</summary>
+  <description>
+    <p>Linux File Converter is a versatile tool for converting between various file formats.</p>
+    <p>Supported formats:</p>
+    <ul>
+      <li>Images: PNG, JPEG, WEBP, GIF, BMP, TIFF, ICO, TGA, PNM, QOI</li>
+      <li>Markdown: to HTML or PDF</li>
+      <li>Text encodings: UTF-8, ASCII, Latin-1, UTF-16, Windows-1252, and more</li>
+    </ul>
+  </description>
+  <project_license>MIT</project_license>
+  <url type="homepage">https://github.com/benedekchess/linux-file-converter</url>
+  <url type="bugtracker">https://github.com/benedekchess/linux-file-converter/issues</url>
+  <provides>
+    <binary>fc</binary>
+    <binary>fc-gui</binary>
+  </provides>
+</component>
+EOF
+
+override_dh_auto_test:
+	cargo test --features gui
+
+override_dh_install:
+	dh_install
+	# Install binaries
+	install -Dm755 target/release/fc debian/linux-file-converter/usr/bin/fc
+	install -Dm755 target/release/fc-gui debian/linux-file-converter/usr/bin/fc-gui
+	# Install icon
+	install -Dm644 data/icon.svg debian/linux-file-converter/usr/share/icons/hicolor/scalable/apps/linux-file-converter.svg

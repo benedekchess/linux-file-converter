@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/linux_file_converter">
+    <file>FCWindow.ui</file>
+  </gresource>
+</gresources>

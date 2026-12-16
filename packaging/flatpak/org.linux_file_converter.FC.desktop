@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Linux File Converter
+Comment=Convert images, markdown, and text encodings
+Exec=fc-gui
+Icon=linux-file-converter
+Terminal=false
+Type=Application
+Categories=Utility;Graphics;Office;
+StartupNotify=true
+Keywords=convert;image;markdown;encoding;

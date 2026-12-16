@@ -3,6 +3,11 @@ name = "linux-file-converter"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = ["cli"]
+cli = []
+gui = ["gtk4", "gio", "glib", "libadwaita"]
+
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
 clap_complete = "4.5"
@@ -11,6 +16,12 @@ image = { version = "0.25", features = ["png", "jpeg", "webp", "gif", "bmp", "ti
 pulldown-cmark = { version = "0.12", features = ["simd"] }
 encoding_rs = "0.8"
 
+# GUI dependencies (optional)
+gtk4 = { version = "0.11", features = ["v4_10"], optional = true }
+gio = { version = "0.22", features = ["v2_74"], optional = true }
+glib = { version = "0.22", features = ["v2_74"], optional = true }
+libadwaita = { version = "0.9", features = ["v1_4"], optional = true }
+
 [dev-dependencies]
 tempfile = "3.8"
 
@@ -18,3 +29,13 @@ tempfile = "3.8"
 lto = true
 strip = true
 codegen-units = 1
+
+[[bin]]
+name = "fc"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[bin]]
+name = "fc-gui"
+path = "src/gui/main.rs"
+required-features = ["gui"]

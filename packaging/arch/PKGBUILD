@@ -1,0 +1,76 @@
+# Maintainer: Benedek <benedek@example.com>
+pkgname=linux-file-converter
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Convert images, markdown, and text encodings"
+arch=('x86_64' 'aarch64')
+url="https://github.com/benedekchess/linux-file-converter"
+license=('MIT')
+depends=('gtk4>=4.10' 'libadwaita>=1.4' 'graphene>=1.10' 'hicolor-icon-theme')
+makedepends=('cargo' 'rust')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/benedekchess/linux-file-converter/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    export CARGO_HOME="$srcdir/cargo-home"
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')" --features gui
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    export CARGO_HOME="$srcdir/cargo-home"
+    cargo build --release --features gui --locked
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    export CARGO_HOME="$srcdir/cargo-home"
+    cargo test --features gui --locked
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 "target/release/fc" "$pkgdir/usr/bin/fc"
+    install -Dm755 "target/release/fc-gui" "$pkgdir/usr/bin/fc-gui"
+
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/org.linux_file_converter.FC.desktop" << 'EOF'
+[Desktop Entry]
+Name=Linux File Converter
+Comment=Convert images, markdown, and text encodings
+Exec=fc-gui
+Icon=linux-file-converter
+Terminal=false
+Type=Application
+Categories=Utility;Graphics;Office;
+StartupNotify=true
+Keywords=convert;image;markdown;encoding;
+EOF
+
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/metainfo/org.linux_file_converter.FC.metainfo.xml" << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.linux_file_converter.FC</id>
+  <name>Linux File Converter</name>
+  <summary>Convert images, markdown, and text encodings</summary>
+  <description>
+    <p>Linux File Converter is a versatile tool for converting between various file formats.</p>
+    <p>Supported formats:</p>
+    <ul>
+      <li>Images: PNG, JPEG, WEBP, GIF, BMP, TIFF, ICO, TGA, PNM, QOI</li>
+      <li>Markdown: to HTML or PDF</li>
+      <li>Text encodings: UTF-8, ASCII, Latin-1, UTF-16, Windows-1252, and more</li>
+    </ul>
+  </description>
+  <project_license>MIT</project_license>
+  <url type="homepage">https://github.com/benedekchess/linux-file-converter</url>
+  <url type="bugtracker">https://github.com/benedekchess/linux-file-converter/issues</url>
+  <provides>
+    <binary>fc</binary>
+    <binary>fc-gui</binary>
+  </provides>
+</component>
+EOF
+
+    install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

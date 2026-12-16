@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.linux_file_converter.FC</id>
+  <name>Linux File Converter</name>
+  <summary>Convert images, markdown, and text encodings</summary>
+  <description>
+    <p>Linux File Converter is a versatile tool for converting between various file formats.</p>
+    <p>Supported formats:</p>
+    <ul>
+      <li>Images: PNG, JPEG, WEBP, GIF, BMP, TIFF, ICO, TGA, PNM, QOI</li>
+      <li>Markdown: to HTML or PDF</li>
+      <li>Text encodings: UTF-8, ASCII, Latin-1, UTF-16, Windows-1252, and more</li>
+    </ul>
+  </description>
+  <project_license>MIT</project_license>
+  <url type="homepage">https://github.com/benedekchess/linux-file-converter</url>
+  <url type="bugtracker">https://github.com/benedekchess/linux-file-converter/issues</url>
+  <provides>
+    <binary>fc</binary>
+    <binary>fc-gui</binary>
+  </provides>
+</component>

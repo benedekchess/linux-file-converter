@@ -1,0 +1,30 @@
+Source: linux-file-converter
+Section: utils
+Priority: optional
+Maintainer: Benedek <benedek@example.com>
+Build-Depends: debhelper (>= 13),
+               cargo (>= 1.70),
+               rustc (>= 1.70),
+               libgtk-4-dev (>= 4.10),
+               libadwaita-1-dev (>= 1.4),
+               libgraphene-1.0-dev,
+               desktop-file-utils,
+               pkg-config
+Standards-Version: 4.6.2
+Homepage: https://github.com/benedekchess/linux-file-converter
+Vcs-Git: https://github.com/benedekchess/linux-file-converter.git
+Vcs-Browser: https://github.com/benedekchess/linux-file-converter
+
+Package: linux-file-converter
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+         libgtk-4-1 (>= 4.10),
+         libadwaita-1-0 (>= 1.4),
+         libgraphene-1.0-0 (>= 1.10),
+         hicolor-icon-theme
+Description: Convert images, markdown, and text encodings
+ Linux File Converter is a versatile tool for converting between various file formats.
+ It supports images (PNG, JPEG, WEBP, GIF, BMP, TIFF, etc.), Markdown (to HTML/PDF),
+ and text encodings (UTF-8, ASCII, Latin-1, UTF-16, etc.).
+ .
+ Both a command-line interface (fc) and a graphical interface (fc-gui) are provided.

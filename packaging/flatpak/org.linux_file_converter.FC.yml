@@ -1,0 +1,37 @@
+{
+  "app-id": "org.linux_file_converter.FC",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "47",
+  "sdk": "org.gnome.Sdk",
+  "command": "fc-gui",
+  "finish-args": [
+    "--share=network",
+    "--share=ipc",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=host",
+    "--talk-name=org.freedesktop.portal.Desktop",
+    "--talk-name=org.freedesktop.portal.Files"
+  ],
+  "modules": [
+    {
+      "name": "linux-file-converter",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo build --release --features gui",
+        "install -Dm755 target/release/fc /app/bin/fc",
+        "install -Dm755 target/release/fc-gui /app/bin/fc-gui",
+        "install -Dm644 packaging/flatpak/org.linux_file_converter.FC.desktop /app/share/applications/org.linux_file_converter.FC.desktop",
+        "install -Dm644 packaging/flatpak/org.linux_file_converter.FC.metainfo.xml /app/share/metainfo/org.linux_file_converter.FC.metainfo.xml"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/benedekchess/linux-file-converter.git",
+          "tag": "v0.1.0"
+        }
+      ]
+    }
+  ]
+}
