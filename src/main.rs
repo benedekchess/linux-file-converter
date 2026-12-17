@@ -1,6 +1,4 @@
-mod cli;
-mod conversions;
-mod error;
+use linux_file_converter::{cli, conversions, error};
 
 use cli::{Cli, Commands, ImageArgs, MarkdownArgs, EncodingArgs, CompletionsArgs};
 use conversions::{Converter, ImageConverter, MarkdownConverter, EncodingConverter};
